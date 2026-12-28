@@ -1,86 +1,60 @@
-USED THE TEMPLATE BELOW FOR THIS WEBSITE. CREDIT TO THE OWNERS AND THE MAINTAINERS. :)
+# 3D Career Journey Portfolio
 
+A 3D career-journey portfolio built with three.js. Press **Start** and the character walks
+down the street at a normal pace and into each company building. A card shows the roles
+there, and a year counter runs through the years. Conference trips play as flights on a
+3D globe, in the year they happened.
 
-![Awesome Portfolio Website](./readme_assets/banner_apw.png)
+**Controls:** ▶/❚❚ play/pause (Space) · 1×/1.5×/2× speed · 🔊 sound on/off · ⏮ ⏭ previous/next stop (← →, mouse wheel, or swipe) ·
+click any entry on the right-hand timeline to jump there.
 
-<div align="center">
+## Files
+| File        | What it is                                                  |
+|-------------|-------------------------------------------------------------|
+| `config.js` | **Edit this.** Name, links, companies, roles, conferences, CVEs, tools, car colours. |
+| `assets/`   | 3D models, textures, sky and Earth maps. **Must be uploaded too.** |
+| `main.js`   | The journey: timeline, cards, globe, home interior, camera.  |
+| `world.js`  | The street: road, offices, house, trees, people, vehicles.   |
+| `office.js` | The office interiors. Set `office: 'meeting'` on a company to show him leading a team. |
+| `engine.js` | Lighting, post-processing, loading, quality levels.          |
+| `audio.js`  | Music and sound effects. To use your own track, replace `assets/music.mp3` and set `LOOP` to its length. |
+| `style.css`, `index.html` | Interface and page shell. three.js loads from jsDelivr. |
 
-<a href="https://github.com/smaranjitghose/awesome-portfolio-websites"><img src="https://badges.frapsoft.com/os/v1/open-source.svg?v=103"></a>
-<a href="https://github.com/smaranjitghose/awesome-portfolio-websites"><img src="https://img.shields.io/badge/Built%20by-developers%20%3C%2F%3E-0059b3"></a>
-<a href="https://github.com/smaranjitghose/awesome-portfolio-websites"><img src="https://img.shields.io/static/v1.svg?label=Contributions&message=Welcome&color=yellow"></a>
-<a href="https://github.com/smaranjitghose/"><img src="https://img.shields.io/badge/Maintained%3F-yes-brightgreen.svg?v=103"></a>
-<a href="https://github.com/smaranjitghose/awesome-portfolio-websites/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg?v=103"></a>
+Quality adjusts itself if a device is slow. To force a level, add `?quality=2` (best), `1` or `0` to the address.
 
-<a href="https://github.com/smaranjitghose/awesome-portfolio-websites/graphs/contributors"><img src="https://img.shields.io/github/contributors/smaranjitghose/awesome-portfolio-websites?color=brightgreen"></a>
-<a href="https://github.com/smaranjitghose/awesome-portfolio-websites/stargazers"><img src="https://img.shields.io/github/stars/smaranjitghose/awesome-portfolio-websites?color=0059b3"></a>
-<a href="https://github.com/smaranjitghose/awesome-portfolio-websites/network/members"><img src="https://img.shields.io/github/forks/smaranjitghose/awesome-portfolio-websites?color=yellow"></a>
-<a href="https://github.com/smaranjitghose/awesome-portfolio-websites/issues"><img src="https://img.shields.io/github/issues/smaranjitghose/awesome-portfolio-websites?color=0059b3"></a>
-<a href="https://github.com/smaranjitghose/awesome-portfolio-websites/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed-raw/smaranjitghose/awesome-portfolio-websites?color=yellow"></a>
-<a href="https://github.com/smaranjitghose/awesome-portfolio-websites/pulls"><img src="https://img.shields.io/github/issues-pr/smaranjitghose/awesome-portfolio-websites?color=brightgreen"></a>
-<a href="https://github.com/smaranjitghose/awesome-portfolio-websites/pulls?q=is%3Apr+is%3Aclosed"><img src="https://img.shields.io/github/issues-pr-closed-raw/smaranjitghose/awesome-portfolio-websites?color=0059b3"></a>
+## Run locally
+ES modules need a web server (opening the file directly won't work):
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
 
-</div>
+## Deploy to GitHub Pages
+1. Create a repo named `<your-username>.github.io` (or any repo name).
+2. Put these files in the repo root and push.
+3. In the repo, go to **Settings → Pages**, set **Source: Deploy from a branch**, branch `main`, folder `/ (root)`.
+4. The site goes live at `https://<your-username>.github.io/` (or `/<repo-name>/`).
 
-A community maintained open source project aimed at making personal portfolio for researchers, developers and analysts simple, fast and less cumbersome. We make sure you have a full-fledged website to showcase your work while you can spend time on your learning and innovative endeavours.
+## Adding a company
+Add an entry to `companies` in `config.js`. A building, a timeline dot and a card are created for it automatically.
 
-## A sneak peek into what we have here🙈 :
+## Home (last stop)
+After the last company he walks home. Inside the house are three views: the **Hall of CVEs**
+(`cves` — real `CVE-YYYY-NNNNN` IDs link to NVD automatically), the **certificate wall**
+(`certifications`) and the **desk**, with one monitor per tool (`tools`, each with
+`description`, `tags` and `links`) plus a blog screen (`blogs`, `blogLinks`).
 
-### Home Page:
+## Adding a conference
+Add an entry to `conferences` with `year`, `city`, `lat`/`lon`, and `during` (the company
+`name` or `short` you were at). Set `talk` for the talk title and `links` for slides / video /
+event-page buttons on the card. Hovering the card pauses the journey so people can click.
 
-<p align="center"><img src="./readme_assets/Home_Page.gif"></p>
-
-### Experience Page:
-
-<p align="center"><img src="./readme_assets/Experience_Page.gif"></p>
-
-### Project Page:
-
-<p align="center"><img src="./readme_assets/Project_Page.gif"></p>
-
-### Research Page:
-
-<p align="center"><img src="./readme_assets/Research_Page.gif"></p>
-
-### Education Page:
-
-<p align="center"><img src="./readme_assets/Education_Page.gif"></p>
-
-## How to use this?🛠
-
-[Check out our awesome Documentation](https://smaranjitghose.github.io/awesome-portfolio-websites/)
-
-## Contribution Guidelines🏗
-
-Are we missing any of your favorite features, which you think you can add to it❓ We invite you to contribute to this project and improve it further.
-
-Click on the image below to set up and contribute to the project or [Click here](https://github.com/smaranjitghose/awesome-portfolio-websites/blob/master/CONTRIBUTING.md)
-
-<a href = "https://github.com/smaranjitghose/awesome-portfolio-websites/blob/master/CONTRIBUTING.md">
-<img src = "./readme_assets/Contribution.png"></a>
-
-## Project Maintainers👨🏫:
-
-| <img src = "https://avatars2.githubusercontent.com/u/46641503?v=4"> | <img src = "https://avatars2.githubusercontent.com/u/40017559?v=4"> | 
-| :----------------------------------------------------------: | :----------------------------------------------------------: | 
-|     [Smaranjit Ghose](https://github.com/smaranjitghose) |    [Anush Bhatia](https://github.com/anushbhatia)                       
-
-
-## Our valuable Contributors👩‍💻👨‍💻 :
-
-<a href="https://github.com/smaranjitghose/awesome-portfolio-websites/graphs/contributors">
-  <img src="https://contributors-img.web.app/image?repo=smaranjitghose/awesome-portfolio-websites" />
-</a>
-
-## Open Source Programs we have been a part of:
-
-<p align="center">
-<a href="https://scodein.tech/"><img src="./readme_assets/open_source_programs/sci.png" width= "25%"/></a>
-<a href="https://hakincodes.tech/"><img src="./readme_assets/open_source_programs/ch.png" width= "25%"/></a>
-<a href="https://njackwinterofcode.github.io/"><img src="./readme_assets/open_source_programs/nwoc.png" width= "25%" /></a>
-<a href="https://devscript.tech/woc/"><img src="./readme_assets/open_source_programs/dwoc.png" width="25%"></a>
-<a href="https://mexili.github.io/winter_of_code/#/"><img src="./readme_assets/open_source_programs/mwoc.png" width="25%"></a>
-<a href="https://crosswoc.ieeedtu.in/"><img src="./readme_assets/open_source_programs/crosswoc.png" width="25%"></a>
-<a href="https://letsgrowmore.in/soc/"><img src="./readme_assets/open_source_programs/lgmsoc.png" width="25%"></a>
-<a href="https://devincept.codes/"><img src="./readme_assets/open_source_programs/devincept.gif" width="25%"></a>
-<a href="https://ghc.anitab.org/programs-and-awards/open-source-day/"><img src="./readme_assets/open_source_programs/OSD.jpg" width="25%"></a>
-</p>
+## Credits (keep these when you publish)
+- People and motion capture: [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), MIT licence
+- Trees: generated with [EZ-Tree](https://github.com/dgreenheck/ez-tree) by Daniel Greenheck, MIT licence
+- Skies: [Poly Haven](https://polyhaven.com), CC0
+- Earth maps: [Solar System Scope](https://www.solarsystemscope.com/textures/), CC BY 4.0
+- Grass: [OpenGameArt](http://opengameart.org/content/dark-grass), CC BY 3.0
+- Brick and wood textures, and the three.js library: [three.js](https://github.com/mrdoob/three.js), MIT licence
+- Sign lettering: Droid Sans, Apache 2.0
+- The auto, SUV, jet, bag, laptop, buildings and furniture were modelled, and the music composed, for this site.
